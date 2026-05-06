@@ -32,6 +32,8 @@ dependencies {
 
 	// Swagger UI
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0")
+
+	implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
 }
 
 tasks.withType<KotlinCompile> {
@@ -47,18 +49,4 @@ tasks.withType<Test> {
 
 tasks.named<BootJar>("bootJar") {
 	archiveFileName.set("app.jar")
-}
-
-jib {
-	to {
-		image = (project.findProperty("jib.to.image") ?: "docker-repo.minq.work/my-app:latest").toString()
-		auth {
-			username = System.getenv("REGISTRY_USER")
-			password = System.getenv("REGISTRY_PASSWORD")
-		}
-	}
-	container {
-		ports = listOf("8080")
-		jvmFlags = listOf("-Xms512m", "-Xmx1024m")
-	}
 }

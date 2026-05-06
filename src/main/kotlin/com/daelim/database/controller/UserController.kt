@@ -30,7 +30,7 @@ class UserController(private val userService: UserService) {
             ResponseEntity.notFound().build()
         }
     }
-    @GetMapping("/chicken2")
+    @GetMapping("/checkSession")
     fun check(
         @RequestParam username: String,
         @RequestParam sessionId: String
